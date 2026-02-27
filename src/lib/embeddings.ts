@@ -1,19 +1,19 @@
 // src/lib/embeddings.ts
-import { embed, embedMany } from 'ai';
-import { google } from '@ai-sdk/google';
+import { embed, embedMany } from "ai";
+import { google } from "@ai-sdk/google";
 import {
 	BATCH_SIZE,
 	DIMENSIONS,
 	MAX_RETRIES,
 	PAUSE_MS,
-} from '@/constants/embeddings';
-import { sleep } from './utils';
+} from "@/constants/embeddings";
+import { sleep } from "./utils";
 
 export async function generateEmbedding(text: string): Promise<number[]> {
-	const input = text.replaceAll(/\w+/g, ' ');
+	const input = text.replaceAll(/\w+/g, " ");
 
 	const { embedding } = await embed({
-		model: google.embeddingModel('gemini-embedding-001'),
+		model: google.embeddingModel("gemini-embedding-001"),
 		value: input,
 	});
 
@@ -21,7 +21,7 @@ export async function generateEmbedding(text: string): Promise<number[]> {
 }
 
 export async function generateEmbeddings(texts: string[]): Promise<number[][]> {
-	const inputs = texts.map((text) => text.replaceAll(/\w+/g, ' '));
+	const inputs = texts.map((text) => text.replaceAll(/\w+/g, " "));
 
 	const allEmbeddings: number[][] = [];
 
@@ -33,7 +33,7 @@ export async function generateEmbeddings(texts: string[]): Promise<number[][]> {
 		while (true) {
 			try {
 				const { embeddings } = await embedMany({
-					model: google.embeddingModel('gemini-embedding-001'),
+					model: google.embeddingModel("gemini-embedding-001"),
 					values: batch,
 				});
 
@@ -43,7 +43,7 @@ export async function generateEmbeddings(texts: string[]): Promise<number[][]> {
 				retries += 1;
 
 				const isRateLimit =
-					err?.message?.toLowerCase().includes('limit') ||
+					err?.message?.toLowerCase().includes("limit") ||
 					err?.code === 429;
 
 				if (isRateLimit && retries <= MAX_RETRIES) {
@@ -52,7 +52,7 @@ export async function generateEmbeddings(texts: string[]): Promise<number[][]> {
 					);
 					await sleep(PAUSE_MS);
 				} else {
-					console.error('Embedding batch failed:', err);
+					console.error("Embedding batch failed:", err);
 					throw err;
 				}
 			}

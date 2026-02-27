@@ -6,14 +6,20 @@ import {
 	SignedOut,
 } from '@clerk/nextjs';
 import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 export const Navigation = () => {
 	return (
 		<nav className="border-b border-[var(--foreground)]/10">
-			<div className="flex container h-16 items-center justify-between px-4  mx-auto">
+			<div className="flex gap-10 container h-16 items-center px-4  mx-auto">
 				<div className="text-xl font-semibold">RAG Chatbot</div>
 
-				<div className="flex gap-2">
+				<div className="my-auto flex gap-4">
+					<Link href="chat">Chat</Link>
+					<Link href="upload">Upload documents</Link>
+				</div>
+
+				<div className="flex ml-auto gap-2">
 					<SignedOut>
 						<SignInButton mode="modal">
 							<Button variant="ghost">Sign In</Button>

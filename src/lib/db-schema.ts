@@ -1,4 +1,4 @@
-import { DIMENSIONS } from '@/constants/embeddings';
+import { DIMENSIONS } from "@/constants/embeddings";
 import {
 	index,
 	pgTable,
@@ -6,21 +6,21 @@ import {
 	text,
 	halfvec,
 	varchar,
-} from 'drizzle-orm/pg-core';
+} from "drizzle-orm/pg-core";
 
 export const documents = pgTable(
-	'documents',
+	"documents",
 	{
-		id: serial('id').primaryKey(),
-		content: text('content').notNull(),
-		embedding: halfvec('embedding', { dimensions: DIMENSIONS }), // gemini-embedding-001
+		id: serial("id").primaryKey(),
+		content: text("content").notNull(),
+		embedding: halfvec("embedding", { dimensions: DIMENSIONS }), // gemini-embedding-001
 		name: varchar().notNull(),
 		userId: varchar().notNull(),
 	},
 	(table) => [
-		index('embeddingIndex').using(
-			'hnsw',
-			table.embedding.op('halfvec_cosine_ops'),
+		index("embeddingIndex").using(
+			"hnsw",
+			table.embedding.op("halfvec_cosine_ops"),
 		),
 	],
 );

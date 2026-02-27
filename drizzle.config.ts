@@ -1,13 +1,13 @@
-import { defineConfig } from 'drizzle-kit';
+import { defineConfig } from "drizzle-kit";
 
 if (!process.env.DATABASE_URL) {
-	throw new Error('Database URL is not provided to env vars');
+	throw new Error("Database URL is not provided to env vars");
 }
 
 export default defineConfig({
-	schema: './src/lib/db-schema.ts',
-	out: './migrations',
-	dialect: 'postgresql',
+	schema: "./src/lib/db-schema.ts",
+	out: "./migrations",
+	dialect: "postgresql",
 	dbCredentials: {
 		url: process.env.DATABASE_URL,
 	},

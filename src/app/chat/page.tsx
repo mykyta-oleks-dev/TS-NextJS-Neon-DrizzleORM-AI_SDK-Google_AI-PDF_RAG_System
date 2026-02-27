@@ -1,18 +1,18 @@
 // src/app/chat/page.tsx
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { useChat } from '@ai-sdk/react';
+import { useState } from "react";
+import { useChat } from "@ai-sdk/react";
 import {
 	Conversation,
 	ConversationContent,
 	ConversationScrollButton,
-} from '@/components/ai-elements/conversation';
+} from "@/components/ai-elements/conversation";
 import {
 	Message,
 	MessageContent,
 	MessageResponse,
-} from '@/components/ai-elements/message';
+} from "@/components/ai-elements/message";
 import {
 	PromptInput,
 	PromptInputBody,
@@ -21,11 +21,11 @@ import {
 	PromptInputSubmit,
 	PromptInputTextarea,
 	PromptInputTools,
-} from '@/components/ai-elements/prompt-input';
-import { Loader } from '@/components/ai-elements/loader';
+} from "@/components/ai-elements/prompt-input";
+import { Loader } from "@/components/ai-elements/loader";
 
 export default function RAGChatBot() {
-	const [input, setInput] = useState('');
+	const [input, setInput] = useState("");
 	const { messages, sendMessage, status } = useChat();
 
 	const handleSubmit = (message: PromptInputMessage) => {
@@ -35,7 +35,7 @@ export default function RAGChatBot() {
 		sendMessage({
 			text: message.text,
 		});
-		setInput('');
+		setInput("");
 	};
 
 	return (
@@ -47,7 +47,7 @@ export default function RAGChatBot() {
 							<div key={message.id}>
 								{message.parts.map((part, i) => {
 									switch (part.type) {
-										case 'text':
+										case "text":
 											return (
 												<Message
 													key={`${message.id}-${i}`}
@@ -66,7 +66,7 @@ export default function RAGChatBot() {
 								})}
 							</div>
 						))}
-						{(status === 'submitted' || status === 'streaming') && (
+						{(status === "submitted" || status === "streaming") && (
 							<Loader />
 						)}
 					</ConversationContent>

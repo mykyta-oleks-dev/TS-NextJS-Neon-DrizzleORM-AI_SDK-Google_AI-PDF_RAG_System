@@ -1,7 +1,7 @@
 // src/app/api/chat/route.ts
-import { searchDocuments } from '@/lib/search';
-import { google } from '@ai-sdk/google';
-import { auth } from '@clerk/nextjs/server';
+import { searchDocuments } from "@/lib/search";
+import { google } from "@ai-sdk/google";
+import { auth } from "@clerk/nextjs/server";
 import {
 	type InferUITools,
 	type UIDataTypes,
@@ -10,39 +10,39 @@ import {
 	stepCountIs,
 	streamText,
 	tool,
-} from 'ai';
-import { z } from 'zod';
+} from "ai";
+import { z } from "zod";
 
 const tools = {
 	searchKnowledgeBase: tool({
-		description: 'Search the knowledge base for relevant information',
+		description: "Search the knowledge base for relevant information",
 		inputSchema: z.object({
 			query: z
 				.string()
-				.describe('The search query to find relevant documents'),
+				.describe("The search query to find relevant documents"),
 		}),
 		execute: async ({ query }) => {
 			try {
 				const { userId } = await auth();
 
-				if (!userId) throw new Error('Unauthenticated');
+				if (!userId) throw new Error("Unauthenticated");
 
 				// Search the vector database
 				const results = await searchDocuments(userId, query, 10, 0.5);
 
 				if (results.length === 0) {
-					return 'No relevant information found in the knowledge base.';
+					return "No relevant information found in the knowledge base.";
 				}
 
 				// Format results for the AI
 				const formattedResults = results
 					.map((r, i) => `[${i + 1}] ${r.content}`)
-					.join('\n\n');
+					.join("\n\n");
 
 				return formattedResults;
 			} catch (error) {
-				console.error('Search error:', error);
-				return 'Error searching the knowledge base.';
+				console.error("Search error:", error);
+				return "Error searching the knowledge base.";
 			}
 		},
 	}),
@@ -56,7 +56,7 @@ export async function POST(req: Request) {
 		const { messages }: { messages: ChatMessage[] } = await req.json();
 
 		const result = streamText({
-			model: google('gemini-2.5-flash'),
+			model: google("gemini-2.5-flash"),
 			messages: await convertToModelMessages(messages),
 			tools,
 			system: `You are a helpful assistant with access to a knowledge base. 
@@ -68,8 +68,8 @@ Base your answers on the search results when available. Give concise answers tha
 
 		return result.toUIMessageStreamResponse();
 	} catch (error) {
-		console.error('Error streaming chat completion:', error);
-		return new Response('Failed to stream chat completion', {
+		console.error("Error streaming chat completion:", error);
+		return new Response("Failed to stream chat completion", {
 			status: 500,
 		});
 	}

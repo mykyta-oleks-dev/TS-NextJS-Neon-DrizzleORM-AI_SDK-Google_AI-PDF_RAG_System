@@ -1,8 +1,8 @@
 // src/lib/search.ts
-import { and, cosineDistance, desc, eq, gt, sql } from 'drizzle-orm';
-import { db } from './db-config';
-import { documents } from './db-schema';
-import { generateEmbedding } from './embeddings';
+import { and, cosineDistance, desc, eq, gt, sql } from "drizzle-orm";
+import { db } from "./db-config";
+import { documents } from "./db-schema";
+import { generateEmbedding } from "./embeddings";
 
 /**
  * Search for similar documents using Drizzle ORM with cosineDistance

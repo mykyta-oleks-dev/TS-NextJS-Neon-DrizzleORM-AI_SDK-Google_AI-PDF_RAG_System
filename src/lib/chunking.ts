@@ -1,10 +1,10 @@
 // src/lib/chunking.ts
-import { RecursiveCharacterTextSplitter } from '@langchain/textsplitters';
+import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
 
 export const textSplitter = new RecursiveCharacterTextSplitter({
 	chunkSize: 2048,
 	chunkOverlap: 150,
-	separators: [' '],
+	separators: [" "],
 });
 
 export async function chunkContent(content: string) {

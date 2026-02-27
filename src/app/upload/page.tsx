@@ -1,18 +1,18 @@
 // src/app/upload/page.tsx
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { processPdfFile } from './actions';
-import { Card, CardContent } from '@/components/ui/card';
-import { Label } from '@/components/ui/label';
-import { Input } from '@/components/ui/input';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Loader2 } from 'lucide-react';
+import { useState } from "react";
+import { processPdfFile } from "./actions";
+import { Card, CardContent } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Loader2 } from "lucide-react";
 
 export default function PDFUpload() {
 	const [isLoading, setIsLoading] = useState(false);
 	const [message, setMessage] = useState<{
-		type: 'error' | 'success';
+		type: "error" | "success";
 		text: string;
 	} | null>(null);
 
@@ -25,33 +25,33 @@ export default function PDFUpload() {
 
 		try {
 			const formData = new FormData();
-			formData.append('pdf', file);
+			formData.append("pdf", file);
 
 			const result = await processPdfFile(formData);
 
 			if (result.success) {
 				setMessage({
-					type: 'success',
-					text: result.message || 'PDF processed successfully',
+					type: "success",
+					text: result.message || "PDF processed successfully",
 				});
-				e.target.value = '';
+				e.target.value = "";
 			} else {
 				setMessage({
-					type: 'error',
-					text: result.error || 'Failed to process PDF',
+					type: "error",
+					text: result.error || "Failed to process PDF",
 				});
 			}
 		} catch (err) {
 			const message =
 				err &&
-				typeof err === 'object' &&
-				'message' in err &&
-				typeof err.message === 'string'
+				typeof err === "object" &&
+				"message" in err &&
+				typeof err.message === "string"
 					? err.message
-					: 'Unknown error';
+					: "Unknown error";
 
 			setMessage({
-				type: 'error',
+				type: "error",
 				text: `An error occurred while processing the PDF: ${message}`,
 			});
 		} finally {
@@ -94,15 +94,15 @@ export default function PDFUpload() {
 							{message && (
 								<Alert
 									variant={
-										message.type === 'error'
-											? 'destructive'
-											: 'default'
+										message.type === "error"
+											? "destructive"
+											: "default"
 									}
 								>
 									<AlertTitle>
-										{message.type === 'error'
-											? 'Error!'
-											: 'Success!'}
+										{message.type === "error"
+											? "Error!"
+											: "Success!"}
 									</AlertTitle>
 									<AlertDescription>
 										{message.text}

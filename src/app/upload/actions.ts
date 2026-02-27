@@ -20,6 +20,13 @@ export async function processPdfFile(formData: FormData) {
 
 		const file = formData.get('pdf') as File;
 
+		if (file?.type !== 'application/pdf') {
+			return {
+				success: false,
+				error: 'Please upload a valid PDF file',
+			};
+		}
+
 		// Convert File to Buffer and extract text
 		const bytes = await file.arrayBuffer();
 		const uint8Array = new Uint8Array(bytes);
