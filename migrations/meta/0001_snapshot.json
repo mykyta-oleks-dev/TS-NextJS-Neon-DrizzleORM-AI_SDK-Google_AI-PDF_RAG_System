@@ -1,5 +1,5 @@
 {
-  "id": "a656b405-bf3a-4b08-9704-1a833ac7345e",
+  "id": "3fd53879-1c94-4af8-864b-017609935ba4",
   "prevId": "91ba8f15-49ea-4180-9a8d-6d6c258fd656",
   "version": "7",
   "dialect": "postgresql",
@@ -22,9 +22,21 @@
         },
         "embedding": {
           "name": "embedding",
-          "type": "vector(1536)",
+          "type": "halfvec(3072)",
           "primaryKey": false,
           "notNull": false
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "userId": {
+          "name": "userId",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
         }
       },
       "indexes": {
@@ -36,7 +48,7 @@
               "isExpression": false,
               "asc": true,
               "nulls": "last",
-              "opclass": "vector_cosine_ops"
+              "opclass": "halfvec_cosine_ops"
             }
           ],
           "isUnique": false,
